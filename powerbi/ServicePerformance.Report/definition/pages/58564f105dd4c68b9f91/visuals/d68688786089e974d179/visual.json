@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "d68688786089e974d179",
+  "position": {
+    "x": 284,
+    "y": 400,
+    "z": 7000,
+    "height": 295,
+    "width": 960,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Weekly"
+                    }
+                  },
+                  "Property": "Period"
+                }
+              },
+              "queryRef": "Weekly.Period",
+              "nativeQueryRef": "Period",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Weekly"
+                    }
+                  },
+                  "Property": "Weekly P95 latency (ms)"
+                }
+              },
+              "queryRef": "Weekly.Weekly P95 latency (ms)",
+              "nativeQueryRef": "Weekly P95 latency (ms)",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Weekly"
+                    }
+                  },
+                  "Property": "Service"
+                }
+              },
+              "queryRef": "Weekly.Service",
+              "nativeQueryRef": "Service",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nearest-rank P95 latency by service and period'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

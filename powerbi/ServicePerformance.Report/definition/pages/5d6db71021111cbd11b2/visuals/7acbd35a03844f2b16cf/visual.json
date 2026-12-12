@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "7acbd35a03844f2b16cf",
+  "position": {
+    "x": 330,
+    "y": 16,
+    "z": 2000,
+    "height": 104,
+    "width": 290,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily"
+                    }
+                  },
+                  "Property": "HTTP errors"
+                }
+              },
+              "queryRef": "Daily.HTTP errors",
+              "nativeQueryRef": "HTTP errors",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

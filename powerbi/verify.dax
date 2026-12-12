@@ -1,0 +1,12 @@
+EVALUATE
+ROW (
+    "Daily requests", [Requests], "Daily errors", [HTTP errors],
+    "Weekly requests", [Weekly Requests], "Weekly errors", [Weekly HTTP errors],
+    "Monthly requests", [Monthly Requests], "Monthly errors", [Monthly HTTP errors],
+    "Daily flags", [Flagged service-days]
+)
+EVALUATE
+CALCULATETABLE (
+    ROW ( "P95 ms", [P95 latency (ms)], "Error rate", [Error rate], "Flags", [Flagged service-days] ),
+    Daily[Service] = "checkout", Daily[Period] = DATE (2026, 1, 4)
+)

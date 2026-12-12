@@ -1,0 +1,384 @@
+{
+  "name": "ServicePerformance",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Daily",
+        "columns": [
+          {
+            "name": "Period",
+            "dataType": "dateTime",
+            "sourceColumn": "Period",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Service",
+            "dataType": "string",
+            "sourceColumn": "Service",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Requests count",
+            "dataType": "int64",
+            "sourceColumn": "Requests count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Errors count",
+            "dataType": "int64",
+            "sourceColumn": "Errors count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Server errors count",
+            "dataType": "int64",
+            "sourceColumn": "Server errors count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "P95 ms value",
+            "dataType": "int64",
+            "sourceColumn": "P95 ms value",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Error rate value",
+            "dataType": "double",
+            "sourceColumn": "Error rate value",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Baseline rate value",
+            "dataType": "double",
+            "sourceColumn": "Baseline rate value",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Spike flag",
+            "dataType": "int64",
+            "sourceColumn": "Spike flag",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Daily",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"rZA9DoRACEbvQo0bwBkmnsVYGLNZEyfa6P0d7fzZjS4SKCi+xwtlCUKiGXFqQGjqsY7DB5CJkDFN4RDoRWlfC7CfYkSqcJ9s3003TOPNqFw7ut1OEBeu/2Lkdo38AQ1n13BHDVlavS45li8U3lC8XcTf+IfTtcKeoXYNfUAj2DXCnxrVDA==\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Period\", \"Service\", \"Requests count\", \"Errors count\", \"Server errors count\", \"P95 ms value\", \"Error rate value\", \"Baseline rate value\", \"Spike flag\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Period\", type date}, {\"Service\", type text}, {\"Requests count\", Int64.Type}, {\"Errors count\", Int64.Type}, {\"Server errors count\", Int64.Type}, {\"P95 ms value\", Int64.Type}, {\"Error rate value\", type number}, {\"Baseline rate value\", type number}, {\"Spike flag\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Requests",
+            "expression": "SUM('Daily'[Requests count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "HTTP errors",
+            "expression": "SUM('Daily'[Errors count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "HTTP 5xx",
+            "expression": "SUM('Daily'[Server errors count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Error rate",
+            "expression": "DIVIDE([HTTP errors], [Requests])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "P95 latency (ms)",
+            "expression": "IF(HASONEVALUE('Daily'[Service]) && HASONEVALUE('Daily'[Period]), MAX('Daily'[P95 ms value]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Flagged service-days",
+            "expression": "SUM('Daily'[Spike flag])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Baseline error rate",
+            "expression": "IF(HASONEVALUE('Daily'[Service]) && HASONEVALUE('Daily'[Period]), MAX('Daily'[Baseline rate value]))",
+            "formatString": "0.00%"
+          }
+        ]
+      },
+      {
+        "name": "Weekly",
+        "columns": [
+          {
+            "name": "Period",
+            "dataType": "dateTime",
+            "sourceColumn": "Period",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Service",
+            "dataType": "string",
+            "sourceColumn": "Service",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Requests count",
+            "dataType": "int64",
+            "sourceColumn": "Requests count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Errors count",
+            "dataType": "int64",
+            "sourceColumn": "Errors count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Server errors count",
+            "dataType": "int64",
+            "sourceColumn": "Server errors count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "P95 ms value",
+            "dataType": "int64",
+            "sourceColumn": "P95 ms value",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Error rate value",
+            "dataType": "double",
+            "sourceColumn": "Error rate value",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Baseline rate value",
+            "dataType": "double",
+            "sourceColumn": "Baseline rate value",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Spike flag",
+            "dataType": "int64",
+            "sourceColumn": "Spike flag",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Weekly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"hc3BCkBAFIXhd7nrMzr3zgx5FllIokxseH+iJKn5919/04jRolNzVguk77YuraMgkAggtA4QFlTeCZY9JbDFV05DP6/7dlONUDtxdWFfxT9cOqpjfG/9aX1++5LPNkvbAw==\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Period\", \"Service\", \"Requests count\", \"Errors count\", \"Server errors count\", \"P95 ms value\", \"Error rate value\", \"Baseline rate value\", \"Spike flag\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Period\", type date}, {\"Service\", type text}, {\"Requests count\", Int64.Type}, {\"Errors count\", Int64.Type}, {\"Server errors count\", Int64.Type}, {\"P95 ms value\", Int64.Type}, {\"Error rate value\", type number}, {\"Baseline rate value\", type number}, {\"Spike flag\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Weekly Requests",
+            "expression": "SUM('Weekly'[Requests count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Weekly HTTP errors",
+            "expression": "SUM('Weekly'[Errors count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Weekly HTTP 5xx",
+            "expression": "SUM('Weekly'[Server errors count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Weekly Error rate",
+            "expression": "DIVIDE([Weekly HTTP errors], [Weekly Requests])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Weekly P95 latency (ms)",
+            "expression": "IF(HASONEVALUE('Weekly'[Service]) && HASONEVALUE('Weekly'[Period]), MAX('Weekly'[P95 ms value]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Weekly Flagged service-days",
+            "expression": "SUM('Weekly'[Spike flag])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Weekly Baseline error rate",
+            "expression": "IF(HASONEVALUE('Weekly'[Service]) && HASONEVALUE('Weekly'[Period]), MAX('Weekly'[Baseline rate value]))",
+            "formatString": "0.00%"
+          }
+        ]
+      },
+      {
+        "name": "Monthly",
+        "columns": [
+          {
+            "name": "Period",
+            "dataType": "dateTime",
+            "sourceColumn": "Period",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Service",
+            "dataType": "string",
+            "sourceColumn": "Service",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Requests count",
+            "dataType": "int64",
+            "sourceColumn": "Requests count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Errors count",
+            "dataType": "int64",
+            "sourceColumn": "Errors count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Server errors count",
+            "dataType": "int64",
+            "sourceColumn": "Server errors count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "P95 ms value",
+            "dataType": "int64",
+            "sourceColumn": "P95 ms value",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Error rate value",
+            "dataType": "double",
+            "sourceColumn": "Error rate value",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Baseline rate value",
+            "dataType": "double",
+            "sourceColumn": "Baseline rate value",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Spike flag",
+            "dataType": "int64",
+            "sourceColumn": "Spike flag",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Monthly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"XcsxCoAwEETRu2w9yuyiSTxLsBARBYNpzP0NBiz8/PbFKEZzHbUukHW5l5R3gSfhQeg0QNhT2RJcJSVwxl8e23rmcjeqAWoVuxfb6HWw4D48Pw==\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Period\", \"Service\", \"Requests count\", \"Errors count\", \"Server errors count\", \"P95 ms value\", \"Error rate value\", \"Baseline rate value\", \"Spike flag\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Period\", type date}, {\"Service\", type text}, {\"Requests count\", Int64.Type}, {\"Errors count\", Int64.Type}, {\"Server errors count\", Int64.Type}, {\"P95 ms value\", Int64.Type}, {\"Error rate value\", type number}, {\"Baseline rate value\", type number}, {\"Spike flag\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Monthly Requests",
+            "expression": "SUM('Monthly'[Requests count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Monthly HTTP errors",
+            "expression": "SUM('Monthly'[Errors count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Monthly HTTP 5xx",
+            "expression": "SUM('Monthly'[Server errors count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Monthly Error rate",
+            "expression": "DIVIDE([Monthly HTTP errors], [Monthly Requests])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Monthly P95 latency (ms)",
+            "expression": "IF(HASONEVALUE('Monthly'[Service]) && HASONEVALUE('Monthly'[Period]), MAX('Monthly'[P95 ms value]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Monthly Flagged service-days",
+            "expression": "SUM('Monthly'[Spike flag])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Monthly Baseline error rate",
+            "expression": "IF(HASONEVALUE('Monthly'[Service]) && HASONEVALUE('Monthly'[Period]), MAX('Monthly'[Baseline rate value]))",
+            "formatString": "0.00%"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

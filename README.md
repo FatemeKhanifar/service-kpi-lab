@@ -57,3 +57,11 @@ Compute the percentile by hand on 20 values. Explain why averaging daily error p
 ## Attribution and release
 
 The prototype, tests and SQL Server comparison were developed with AI assistance for portfolio practice.
+
+## Power BI and period reporting
+
+Open [ServicePerformance.pbip](powerbi/ServicePerformance.pbip) in standard Power BI Desktop and refresh. The native report has Daily, Weekly and Monthly pages with service filters, traffic and error cards, and P95 trends. It embeds period summaries from the synthetic demo. Weeks begin Monday UTC. The first and last weeks and the month are partial in the seven-day fixture.
+
+P95 is recalculated from request rows for each service-period. It is shown only when one service and period are in context, since rolling up percentiles would misrepresent latency. Error rate divides summed errors by summed requests. A daily spike needs at least 20 requests, three prior observed service-days and 60 baseline requests. It flags an increase of at least five percentage points over the prior weighted error rate. The heuristic is sensitive to missing days and is meant for investigation.
+
+For SQL Server reconciliation, install `pyodbc==5.5.0` and run `python tests/verify_period_performance.py`. Independent event calculations matched 20 service-periods. A temporary Power BI tabular model refreshed and ran [verify.dax](powerbi/verify.dax). It returned 1,400 requests and 25 errors at all three grains, plus a single checkout flag on 4 January 2026 with a 12% error rate and 656 ms P95. The authored visual layout passed Microsoft schema validation. Standard Desktop canvas rendering remains pending.
