@@ -1,6 +1,6 @@
 # Service KPI Lab
 
-A reproducible SQL reporting exercise for a digital service analyst. The case asks whether a catalog or checkout service should be investigated on any observed UTC day. The bundled demo is synthetic, created with AI assistance for portfolio practice. It contains no production logs or customer records.
+Monitor catalog and checkout performance by UTC service-day. The synthetic demo supports validation of request volume, errors, P95 latency, and incident triage.
 
 ## Run
 
@@ -21,9 +21,7 @@ Run the following from the project root using PowerShell and Windows integrated 
 .\tests\Compare-SqlServer.ps1 -Server '.\SQLEXPRESS'
 ~~~
 
-SQL Server 2025 matched all 14 service-days and 1,400 input events. The dashboard output is the HTML report.
-
-[Persian interview guide](docs/INTERVIEW_GUIDE_FA.md)
+SQL Server 2025 matched the SQLite results for all 14 service-days and 1,400 input events. The SQLite workflow produces an HTML report. The Power BI project covers daily, weekly, and monthly performance.
 
 ## Design
 
@@ -50,13 +48,9 @@ Ranking occurs before aggregation. The original, unrounded error ratio drives th
 
 1,400 synthetic events produce 14 service-day rows. The planted checkout incident on 2026-01-04 produces 12 errors out of 100 requests, p95 of 656 ms, and the sole review flag. Six automated tests cover the incident, time zones, percentile rank, duplicates, malformed inputs and output escaping. This fixture verifies the calculation against known input. The thresholds are illustrative and the report lacks live ingestion, service baselines and alert delivery.
 
-## Defend it in an interview
+## Development
 
-Compute the percentile by hand on 20 values. Explain why averaging daily error percentages gives misleading totals under unequal traffic. Change one event from HTTP 400 to 503 and predict which columns change. Then create a three-row input that crosses midnight UTC and show how the report groups it.
-
-## Attribution and release
-
-The prototype, tests and SQL Server comparison were developed with AI assistance for portfolio practice.
+AI assistance was used in development, tests, and SQL Server verification.
 
 ## Power BI and period reporting
 
